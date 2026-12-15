@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Collection — Aurelia Garments</title>
+  <meta name="description" content="Browse all Aurelia garments across men, women, kids and ethnic collections. Filter by category, price and search for your next piece.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="products">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span>/</span><span id="crumbCurrent">All garments</span>
+        </nav>
+        <h1 id="listingTitle">The collection</h1>
+        <p id="listingDesc">Browse every piece in the Aurelia wardrobe — filter by category, price or search for something specific.</p>
+        <p class="photo-disclaimer">Representative stock photography; images may not show the exact garment. Replace them with your own product photos before launch.</p>
+      </div>
+    </section>
+
+    <section class="container products-layout">
+      <aside class="filters" aria-label="Product filters">
+        <div class="filters__head">
+          <h2>Filters</h2>
+          <button type="button" class="filter-clear" id="clearFilters">Clear all</button>
+        </div>
+
+        <div class="filter-group">
+          <h3>Category</h3>
+          <div class="filter-list" id="categoryFilters"></div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Price</h3>
+          <div class="filter-list">
+            <label><input type="radio" name="price" value="all" checked> <span class="filter-label">All prices</span></label>
+            <label><input type="radio" name="price" value="under1500"> <span class="filter-label">Under ₹1,500</span></label>
+            <label><input type="radio" name="price" value="1500-3500"> <span class="filter-label">₹1,500 – ₹3,500</span></label>
+            <label><input type="radio" name="price" value="over3500"> <span class="filter-label">Above ₹3,500</span></label>
+          </div>
+        </div>
+
+        <p class="filter-note">Every piece is made in small batches. Sizes and colours can be confirmed on enquiry.</p>
+      </aside>
+
+      <div class="products-main">
+        <div class="products-toolbar">
+          <p class="results-count" id="resultsCount">Showing all garments</p>
+          <div class="toolbar-right">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+              <input id="searchInput" type="search" placeholder="Search garments" aria-label="Search garments">
+            </div>
+            <label class="sort-field">
+              <span class="sr-only">Sort by</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

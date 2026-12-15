@@ -1,0 +1,19 @@
+Representative stock photographs downloaded from Unsplash for the demo catalogue.
+Unsplash License: https://unsplash.com/license
+These photos do not depict the exact Aurelia products. Replace them with actual product photos before launch.
+
+Image IDs:
+men-shirt.jpg — photo-1618001789159-ffffe6f96ef2
+men-check-shirt.jpg — photo-1626557981101-aae6f84aa6ff
+men-dress-shirt.jpg — photo-1624835567150-0c530a20d8cc
+men-coat.jpg — photo-1619603364937-8d7af41ef206
+women-red-dress.jpg — photo-1612336307429-8a898d10e223
+women-purple-dress.jpg — photo-1626818590159-04cb9274a5e0
+women-floral-dress.jpg — photo-1614098097306-c67b8020c04e
+women-black-dress.jpg — photo-1562894369-193bedce28e3
+kids-formal.jpg — photo-1725147874938-7904e3362841
+kids-casual.jpg — photo-1555895340-a5ecebc7a9ad
+kids-denim.jpg — photo-1497881807663-38b9a95b7192
+ethnic-sherwani.jpg — photo-1599462616558-2b75fd26a283
+ethnic-sarees.jpg — photo-1583878448938-0de973eec3b9
+ethnic-sari.jpg — photo-1615573678157-69c7fce87d54

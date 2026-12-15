@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Garments — Everyday &amp; Ethnic Wear for the Family</title>
+  <meta name="description" content="Aurelia Garments — considered everyday essentials and handcrafted ethnic wear for men, women and kids. Natural fabrics, made in small batches.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">New season · 2026</p>
+          <h1>Everyday <em>elegance</em>, woven for every story.</h1>
+          <p>Thoughtful silhouettes across everyday essentials and occasion wear for the whole family.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="products.html">Shop the collection</a>
+            <a class="btn btn--ghost btn--lg" href="products.html?category=ethnic">Explore ethnic</a>
+          </div>
+          <div class="hero__stats">
+            <div><strong id="productCount">17</strong><span>Styles in store</span></div>
+            <div><strong id="collectionCount">4</strong><span>Collections</span></div>
+            <div><strong>Ask</strong><span>Personal help</span></div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="hero__frame">
+            <img id="heroImage" src="images/favicon.svg" alt="Featured garment from the new collection" width="800" height="1000">
+          </div>
+          <div class="hero__card">
+            <div class="hero__card-thumb"><img id="heroThumb" alt="" width="120" height="120"></div>
+            <div class="hero__card-text">
+              <span class="hero__card-label">Featured piece</span>
+              <strong id="heroCardName">The wrap dress</strong>
+              <span id="heroCardPrice">₹3,290</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Why shop with us">
+      <div class="container features__grid">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>
+          <div>          <h4>Shipping details</h4><p>Ask us to confirm delivery options and costs.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.3-7 9-4-0.7-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div>          <h4>Fabric details</h4><p>Ask us about the materials and care for each piece.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg>
+          <div>          <h4>Returns information</h4><p>We will confirm eligibility before you order.</p></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+          <div><h4>Personal help</h4><p>Styling and sizing advice on enquiry.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Browse</p>
+            <h2>Shop by category</h2>
+          </div>
+          <a class="link-arrow" href="products.html">View all garments &rarr;</a>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Curated for you</p>
+            <h2>Featured pieces</h2>
+          </div>
+          <a class="link-arrow" href="products.html">Shop all &rarr;</a>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <p class="eyebrow">Personal styling</p>
+            <h2>Have a question about a piece?</h2>
+            <p>Our team is happy to help with sizing, fabric and custom requests — for weddings, gifting or everyday wear.</p>
+          </div>
+          <a class="btn btn--light btn--lg" href="enquiry.html">Make an enquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
