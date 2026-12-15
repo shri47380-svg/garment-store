@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: garment-store
+    runtime: static
+    branch: main
+    buildCommand: mkdir -p dist && cp ./*.html dist/ && cp -R css js images dist/
+    staticPublishPath: ./dist

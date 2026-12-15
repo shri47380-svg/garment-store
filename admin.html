@@ -39,39 +39,18 @@
           </label>
           <button class="btn btn--primary" type="submit">Sign in</button>
         </form>
-        <p class="account-switch">First-time setup?
-          <button class="text-button" id="showAdminBootstrap" type="button">Register the first admin</button>
-        </p>
+        <button class="text-button" id="adminForgotPassword" type="button">Forgot password?</button>
       </div>
 
-      <div class="admin-card admin-login" id="adminBootstrapCard" hidden>
-        <h2>Register the first admin</h2>
-        <p>This setup is available only before an admin account exists. We’ll email an invitation so you can set your password.</p>
-        <form id="adminBootstrapForm">
-          <label class="field">
-            <span>Your email</span>
-            <input name="email" type="email" autocomplete="email" maxlength="254" required>
-          </label>
-          <label class="field">
-            <span>One-time setup code</span>
-            <input name="setupCode" type="password" autocomplete="off" required>
-          </label>
-          <button class="btn btn--primary" type="submit">Send setup invitation</button>
-        </form>
-        <p class="account-switch">
-          <button class="text-button" id="cancelAdminBootstrap" type="button">Back to staff sign in</button>
-        </p>
-      </div>
-
-      <div class="admin-card admin-login" id="staffInviteCard" hidden>
-        <h2>Set your staff password</h2>
-        <p>Choose a password to finish setting up your staff account.</p>
-        <form id="staffInviteForm">
+      <div class="admin-card admin-login" id="adminPasswordResetCard" hidden>
+        <h2>Set a new password</h2>
+        <p>Choose a new password for your staff account.</p>
+        <form id="adminPasswordResetForm">
           <label class="field">
             <span>New password</span>
             <input name="password" type="password" autocomplete="new-password" minlength="8" required>
           </label>
-          <button class="btn btn--primary" type="submit">Set password</button>
+          <button class="btn btn--primary" type="submit">Save new password</button>
         </form>
       </div>
 
@@ -83,23 +62,6 @@
           </div>
           <button class="btn btn--ghost btn--sm" type="button" id="adminSignOut">Sign out</button>
         </div>
-
-        <section class="admin-card">
-          <div class="admin-section-head">
-            <div>
-              <p class="eyebrow">Staff access</p>
-              <h2>Invite staff</h2>
-            </div>
-          </div>
-          <p class="admin-help">Send an invitation to a trusted staff member. They will choose their password from the email link.</p>
-          <form id="staffInviteSendForm" class="admin-product-form">
-            <label class="field">
-              <span>Staff email</span>
-              <input name="email" type="email" autocomplete="email" maxlength="254" required>
-            </label>
-            <button class="btn btn--primary" type="submit">Send staff invitation</button>
-          </form>
-        </section>
 
         <section class="admin-card">
           <div class="admin-section-head">

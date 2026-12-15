@@ -7,11 +7,8 @@
   var dashboard = document.getElementById('adminDashboard');
   var message = document.getElementById('adminMessage');
   var loginForm = document.getElementById('adminLoginForm');
-  var adminBootstrapCard = document.getElementById('adminBootstrapCard');
-  var adminBootstrapForm = document.getElementById('adminBootstrapForm');
-  var staffInviteCard = document.getElementById('staffInviteCard');
-  var staffInviteForm = document.getElementById('staffInviteForm');
-  var staffInviteSendForm = document.getElementById('staffInviteSendForm');
+  var resetPasswordCard = document.getElementById('adminPasswordResetCard');
+  var resetPasswordForm = document.getElementById('adminPasswordResetForm');
   var productForm = document.getElementById('productForm');
   var editorCard = document.getElementById('productEditorCard');
   var productList = document.getElementById('adminProducts');
@@ -21,7 +18,7 @@
   var categories = [];
   var products = [];
   var editingInventory = [];
-  var completingStaffInvite = new URLSearchParams(window.location.search).get('staff_invite') === '1';
+  var completingPasswordReset = new URLSearchParams(window.location.search).get('password_reset') === '1';
 
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -309,62 +306,39 @@
       .then(function () { submit.disabled = false; });
   });
 
-  document.getElementById('showAdminBootstrap').addEventListener('click', function () {
-    loginCard.hidden = true;
-    adminBootstrapCard.hidden = false;
-    setMessage('');
-  });
-
-  document.getElementById('cancelAdminBootstrap').addEventListener('click', function () {
-    adminBootstrapCard.hidden = true;
-    loginCard.hidden = false;
-    setMessage('');
-  });
-
-  adminBootstrapForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-    setMessage('');
-    var submit = adminBootstrapForm.querySelector('button[type="submit"]');
-    submit.disabled = true;
-    AureliaData.bootstrapAdmin(
-      adminBootstrapForm.elements.email.value.trim(),
-      adminBootstrapForm.elements.setupCode.value
-    ).then(function () {
-      adminBootstrapForm.reset();
-      setMessage('Setup invitation sent. Check your email to set a password.');
-    }).catch(function (error) {
-      setMessage(error.message || 'Could not set up the first administrator.', true);
-    }).then(function () { submit.disabled = false; });
-  });
-
-  staffInviteSendForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-    setMessage('');
-    var submit = staffInviteSendForm.querySelector('button[type="submit"]');
-    submit.disabled = true;
-    AureliaData.inviteStaff(staffInviteSendForm.elements.email.value.trim())
-      .then(function () {
-        staffInviteSendForm.reset();
-        setMessage('Staff invitation sent.');
+  document.getElementById('adminForgotPassword').addEventListener('click', function () {
+    var emailInput = loginForm.elements.email;
+    if (!emailInput.reportValidity()) return;
+    var button = this;
+    button.disabled = true;
+    AureliaData.sendPasswordReset(emailInput.value.trim())
+      .then(function (result) {
+        if (result.error) throw result.error;
+        setMessage('If an account exists for that email, a password reset link has been sent.');
       })
-      .catch(function (error) { setMessage(error.message || 'Could not send staff invitation.', true); })
-      .then(function () { submit.disabled = false; });
+      .catch(function (error) { setMessage(error.message || 'Could not request a password reset.', true); })
+      .then(function () { button.disabled = false; });
   });
 
-  staffInviteForm.addEventListener('submit', function (event) {
+  resetPasswordForm.addEventListener('submit', function (event) {
     event.preventDefault();
     setMessage('');
-    var submit = staffInviteForm.querySelector('button[type="submit"]');
+    var submit = resetPasswordForm.querySelector('button[type="submit"]');
     submit.disabled = true;
-    AureliaData.updatePassword(staffInviteForm.elements.password.value)
+    AureliaData.updatePassword(resetPasswordForm.elements.password.value)
+      .then(function (result) {
+        if (result.error) throw result.error;
+        return AureliaData.signOut();
+      })
       .then(function (result) {
         if (result.error) throw result.error;
         window.history.replaceState(null, '', window.location.pathname);
-        staffInviteCard.hidden = true;
-        completingStaffInvite = false;
-        return AureliaData.currentSession().then(showDashboard);
+        resetPasswordForm.reset();
+        resetPasswordCard.hidden = true;
+        loginCard.hidden = false;
+        setMessage('Password updated. Sign in with your new password.');
       })
-      .catch(function (error) { setMessage(error.message || 'Could not set your password.', true); })
+      .catch(function (error) { setMessage(error.message || 'Could not update your password.', true); })
       .then(function () { submit.disabled = false; });
   });
 
@@ -469,17 +443,21 @@
     return;
   }
 
-  if (completingStaffInvite) {
+  if (completingPasswordReset) {
     loginCard.hidden = true;
-    setMessage('Verifying your staff invitation…');
+    setMessage('Verifying your password reset link…');
+    AureliaData.currentSession().then(function (session) {
+      if (!session) throw new Error('The password reset link is invalid or expired. Request another one.');
+      resetPasswordCard.hidden = false;
+      setMessage('Choose a new password.');
+    }).catch(function (error) {
+      loginCard.hidden = false;
+      setMessage(error.message || 'Could not verify the password reset link.', true);
+    });
+    return;
   }
 
   AureliaData.currentSession().then(function (session) {
-    if (completingStaffInvite) {
-      if (!session) throw new Error('This staff invitation is invalid or has expired. Ask an administrator to send another.');
-      staffInviteCard.hidden = false;
-      return;
-    }
     if (session) return showDashboard(session);
   }).catch(function (error) {
     setMessage(error.message || 'Could not check the current session.', true);

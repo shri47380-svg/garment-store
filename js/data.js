@@ -158,32 +158,10 @@
     return requireClient().auth.signOut();
   }
 
-  function invokeFunction(name, body) {
-    return requireClient().functions.invoke(name, { body: body })
-      .then(function (result) {
-        if (result.error) {
-          if (result.error.context && typeof result.error.context.json === 'function') {
-            return result.error.context.json().then(function (body) {
-              throw new Error(body.error || result.error.message);
-            }, function () {
-              throw result.error;
-            });
-          }
-          throw result.error;
-        }
-        if (!result.data || result.data.error) {
-          throw new Error(result.data && result.data.error ? result.data.error : 'Could not send staff invitation.');
-        }
-        return result.data;
-      });
-  }
-
-  function bootstrapAdmin(email, setupCode) {
-    return invokeFunction('bootstrap-admin', { email: email, setupCode: setupCode });
-  }
-
-  function inviteStaff(email) {
-    return invokeFunction('invite-staff', { email: email });
+  function sendPasswordReset(email) {
+    return requireClient().auth.resetPasswordForEmail(email, {
+      redirectTo: new URL('admin.html?password_reset=1', window.location.href).toString()
+    });
   }
 
   function updatePassword(password) {
@@ -316,8 +294,7 @@
     signUp: signUp,
     signIn: signIn,
     signOut: signOut,
-    bootstrapAdmin: bootstrapAdmin,
-    inviteStaff: inviteStaff,
+    sendPasswordReset: sendPasswordReset,
     updatePassword: updatePassword,
     currentSession: currentSession,
     isAdmin: isAdmin,

@@ -16,29 +16,25 @@ For an existing project, also run `database/admin-inventory-and-directory.sql` i
 
 ## 2. Create the first admin
 
-The admin sign-in page has a **Register the first admin** flow. It is protected by a one-time setup code and is disabled as soon as an admin role exists.
+The admin page uses a single email-and-password sign-in. Create the first account directly in Supabase; only users with the `admin` role can access the dashboard.
 
-1. For an existing database, run `database/admin-bootstrap.sql` in SQL Editor. Fresh databases get the table from `database/schema.sql`.
-2. In **Edge Functions → Secrets**, set `SITE_URL` to `https://shri47380-svg.github.io/garment-store/`.
-3. Generate a strong setup code locally with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`. Set the output as the `ADMIN_BOOTSTRAP_TOKEN` Edge Function secret. Do not commit the code or put it in `js/config.js`.
-4. Add `https://shri47380-svg.github.io/garment-store/admin.html?staff_invite=1` to **Authentication → URL Configuration → Redirect URLs**.
-5. Deploy the `bootstrap-admin` Edge Function with the Supabase CLI: `supabase functions deploy bootstrap-admin`.
-6. Visit `https://shri47380-svg.github.io/garment-store/admin.html`, choose **Register the first admin**, and enter your email and setup code. The function sends an invitation; follow its email link to choose a password.
-7. Remove `ADMIN_BOOTSTRAP_TOKEN` from Edge Function secrets after the invitation is sent. The database claim and existing-admin check also prevent using the setup flow again.
+1. In **Authentication → Users**, choose **Add user** and create a user with the admin's email and password. Confirm the email if prompted. Do not use **Invite user**.
+2. In **SQL Editor**, grant that account the admin role. Replace the example email with the exact email used above:
 
-The function verifies the one-time code on the server and uses the service-role key only in the Edge Function environment. Never put the service-role key or setup code in browser-delivered files.
+   ```sql
+   insert into public.user_roles (user_id, role)
+   select id, 'admin'
+   from auth.users
+   where lower(email) = lower('you@example.com')
+   on conflict (user_id) do nothing
+   returning user_id, role;
+   ```
 
-## 3. Invite additional staff
+3. Sign in at `https://shri47380-svg.github.io/garment-store/admin.html` with that email and password.
 
-The signed-in admin dashboard includes **Invite staff**. Deploy the `supabase/functions/invite-staff` Edge Function with the Supabase CLI. Set `SITE_URL` to `https://shri47380-svg.github.io/garment-store/` (or `http://localhost:3000/` for local testing):
+For password recovery, add the deployed URL ending in `/admin.html?password_reset=1` under **Authentication → URL Configuration → Redirect URLs**. Use **Forgot password?** on the admin sign-in page to set a new password from the email link. Never put a service-role key in website code.
 
-```sh
-supabase functions deploy invite-staff
-```
-
-Add `https://shri47380-svg.github.io/garment-store/admin.html?staff_invite=1` to **Authentication → URL Configuration → Redirect URLs** in Supabase. Invited staff receive an email, choose a password on the invitation page, and are granted the admin role by the function. The function checks the caller's signed-in admin role and uses the service-role key only in the Edge Function environment; never put that key in browser code.
-
-## 4. Load the sample catalogue
+## 3. Load the sample catalogue
 
 Visit `admin.html`, sign in as an administrator, and choose **Import sample catalogue**. This inserts the current 17 sample products, marked as sample content. It may be used again to refresh those sample entries; it will overwrite edits to products with the same sample IDs. Use the dashboard for real catalogue changes after the import.
 
@@ -48,15 +44,15 @@ The admin product editor records quantities for every listed size/colour combina
 
 The Customers section lists registered Supabase accounts (email, registration date, and last sign-in). Enquiry contacts who have not registered are listed separately under Enquiries. It does not expose passwords or provide account deletion.
 
-## 5. Customer accounts
+## 4. Customer accounts
 
 Customers can create an account at `account.html`, sign in, and view enquiry records submitted while signed in. Guest enquiries remain available only to staff. Customer accounts cannot access the admin dashboard; staff must be explicitly granted the `admin` role above. If email confirmation is enabled, add `http://localhost:8000/account.html` and the deployed account URL under **Authentication → URL Configuration → Redirect URLs**. For this GitHub Pages site, the account URL is `https://shri47380-svg.github.io/garment-store/account.html`.
 
-## 6. Run and publish
+## 5. Run and publish
 
-Serve this folder over HTTP (not `file://`) with `npx --yes serve -s -c serve.json . -l 8000` and open `http://localhost:8000/`. The `-s` option serves `index.html` at the root URL, and the `serve.json` setting preserves query parameters on the existing `.html` links. For launch, deploy the static files to an HTTPS host such as Netlify, Cloudflare Pages, or a web server. Configure the Supabase project's allowed redirect URLs for the deployed domain if you later enable email-based auth flows.
+Serve this folder over HTTP (not `file://`) with `npx --yes serve -s -c serve.json . -l 8000` and open `http://localhost:8000/`. The `-s` option serves `index.html` at the root URL, and the `serve.json` setting preserves query parameters on the existing `.html` links.
 
-The GitHub Pages workflow publishes the static site from the `main` branch. GitHub Pages does not run Supabase Edge Functions; first-admin setup and staff invitations require deploying their functions to Supabase.
+To publish on Render, connect this GitHub repository using **New → Blueprint**; Render will use `render.yaml` to publish the static site from `main`. After Render assigns the site URL, add its `/account.html` and `/admin.html?password_reset=1` URLs to **Authentication → URL Configuration → Redirect URLs** in Supabase. GitHub Pages continues to publish from `main` as well. The admin dashboard uses Supabase Auth and does not require Edge Functions.
 
 ## Data access
 
