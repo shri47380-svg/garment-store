@@ -42,6 +42,11 @@ create table if not exists public.user_roles (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.admin_bootstrap_claims (
+  id integer primary key check (id = 1),
+  claimed_at timestamptz not null default now()
+);
+
 create table if not exists public.enquiries (
   id uuid primary key default gen_random_uuid(),
   reference text not null unique check (char_length(reference) between 6 and 32),
@@ -112,6 +117,7 @@ grant execute on function public.is_admin() to authenticated;
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.user_roles enable row level security;
+alter table public.admin_bootstrap_claims enable row level security;
 alter table public.enquiries enable row level security;
 alter table public.product_inventory enable row level security;
 
@@ -184,6 +190,8 @@ grant select, insert, update, delete on public.categories, public.products to au
 grant select, insert, update, delete on public.product_inventory to authenticated;
 grant select, update on public.enquiries to authenticated;
 grant select on public.user_roles to authenticated;
+revoke all on public.admin_bootstrap_claims from anon, authenticated;
+grant select, insert, delete on public.admin_bootstrap_claims to service_role;
 
 create or replace function public.admin_save_product_inventory(p_product_id text, p_variants jsonb)
 returns void

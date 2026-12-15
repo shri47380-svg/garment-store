@@ -7,6 +7,8 @@
   var dashboard = document.getElementById('adminDashboard');
   var message = document.getElementById('adminMessage');
   var loginForm = document.getElementById('adminLoginForm');
+  var adminBootstrapCard = document.getElementById('adminBootstrapCard');
+  var adminBootstrapForm = document.getElementById('adminBootstrapForm');
   var staffInviteCard = document.getElementById('staffInviteCard');
   var staffInviteForm = document.getElementById('staffInviteForm');
   var staffInviteSendForm = document.getElementById('staffInviteSendForm');
@@ -305,6 +307,34 @@
       .then(function () { setMessage('Signed in successfully.'); })
       .catch(function (error) { setMessage(error.message || 'Sign-in failed.', true); })
       .then(function () { submit.disabled = false; });
+  });
+
+  document.getElementById('showAdminBootstrap').addEventListener('click', function () {
+    loginCard.hidden = true;
+    adminBootstrapCard.hidden = false;
+    setMessage('');
+  });
+
+  document.getElementById('cancelAdminBootstrap').addEventListener('click', function () {
+    adminBootstrapCard.hidden = true;
+    loginCard.hidden = false;
+    setMessage('');
+  });
+
+  adminBootstrapForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    setMessage('');
+    var submit = adminBootstrapForm.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    AureliaData.bootstrapAdmin(
+      adminBootstrapForm.elements.email.value.trim(),
+      adminBootstrapForm.elements.setupCode.value
+    ).then(function () {
+      adminBootstrapForm.reset();
+      setMessage('Setup invitation sent. Check your email to set a password.');
+    }).catch(function (error) {
+      setMessage(error.message || 'Could not set up the first administrator.', true);
+    }).then(function () { submit.disabled = false; });
   });
 
   staffInviteSendForm.addEventListener('submit', function (event) {

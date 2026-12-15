@@ -158,8 +158,8 @@
     return requireClient().auth.signOut();
   }
 
-  function inviteStaff(email) {
-    return requireClient().functions.invoke('invite-staff', { body: { email: email } })
+  function invokeFunction(name, body) {
+    return requireClient().functions.invoke(name, { body: body })
       .then(function (result) {
         if (result.error) {
           if (result.error.context && typeof result.error.context.json === 'function') {
@@ -176,6 +176,14 @@
         }
         return result.data;
       });
+  }
+
+  function bootstrapAdmin(email, setupCode) {
+    return invokeFunction('bootstrap-admin', { email: email, setupCode: setupCode });
+  }
+
+  function inviteStaff(email) {
+    return invokeFunction('invite-staff', { email: email });
   }
 
   function updatePassword(password) {
@@ -308,6 +316,7 @@
     signUp: signUp,
     signIn: signIn,
     signOut: signOut,
+    bootstrapAdmin: bootstrapAdmin,
     inviteStaff: inviteStaff,
     updatePassword: updatePassword,
     currentSession: currentSession,

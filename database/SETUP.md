@@ -16,27 +16,27 @@ For an existing project, also run `database/admin-inventory-and-directory.sql` i
 
 ## 2. Create the first admin
 
-1. In **Authentication → Users**, create the first administrator account.
-2. In SQL Editor, grant the first administrator role (replace the address):
+The admin sign-in page has a **Register the first admin** flow. It is protected by a one-time setup code and is disabled as soon as an admin role exists.
 
-```sql
-insert into public.user_roles (user_id)
-select id from auth.users where email = 'staff@example.com'
-on conflict (user_id) do nothing;
-```
+1. For an existing database, run `database/admin-bootstrap.sql` in SQL Editor. Fresh databases get the table from `database/schema.sql`.
+2. In **Edge Functions → Secrets**, set `SITE_URL` to `https://shri47380-svg.github.io/garment-store/`.
+3. Generate a strong setup code locally with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`. Set the output as the `ADMIN_BOOTSTRAP_TOKEN` Edge Function secret. Do not commit the code or put it in `js/config.js`.
+4. Add `https://shri47380-svg.github.io/garment-store/admin.html?staff_invite=1` to **Authentication → URL Configuration → Redirect URLs**.
+5. Deploy the `bootstrap-admin` Edge Function with the Supabase CLI: `supabase functions deploy bootstrap-admin`.
+6. Visit `https://shri47380-svg.github.io/garment-store/admin.html`, choose **Register the first admin**, and enter your email and setup code. The function sends an invitation; follow its email link to choose a password.
+7. Remove `ADMIN_BOOTSTRAP_TOKEN` from Edge Function secrets after the invitation is sent. The database claim and existing-admin check also prevent using the setup flow again.
 
-Only run this statement for trusted staff. The browser app cannot grant itself admin access.
+The function verifies the one-time code on the server and uses the service-role key only in the Edge Function environment. Never put the service-role key or setup code in browser-delivered files.
 
 ## 3. Invite additional staff
 
-The signed-in admin dashboard includes **Invite staff**. To enable it, deploy the `supabase/functions/invite-staff` Edge Function and set its `SITE_URL` secret to the website origin (for example, `http://localhost:3000` during local testing). Deploy with the Supabase CLI:
+The signed-in admin dashboard includes **Invite staff**. Deploy the `supabase/functions/invite-staff` Edge Function with the Supabase CLI. Set `SITE_URL` to `https://shri47380-svg.github.io/garment-store/` (or `http://localhost:3000/` for local testing):
 
 ```sh
-supabase secrets set SITE_URL=http://localhost:3000
 supabase functions deploy invite-staff
 ```
 
-Add the same origin plus `/admin.html?staff_invite=1` to **Authentication → URL Configuration → Redirect URLs** in Supabase. Use the actual HTTPS site origin after deployment. Invited staff receive an email, choose a password on the invitation page, and are granted the admin role by the function. The function checks the caller's signed-in admin role and uses the service-role key only in the Edge Function environment; never put that key in browser code.
+Add `https://shri47380-svg.github.io/garment-store/admin.html?staff_invite=1` to **Authentication → URL Configuration → Redirect URLs** in Supabase. Invited staff receive an email, choose a password on the invitation page, and are granted the admin role by the function. The function checks the caller's signed-in admin role and uses the service-role key only in the Edge Function environment; never put that key in browser code.
 
 ## 4. Load the sample catalogue
 
@@ -56,7 +56,7 @@ Customers can create an account at `account.html`, sign in, and view enquiry rec
 
 Serve this folder over HTTP (not `file://`) with `npx --yes serve -s -c serve.json . -l 8000` and open `http://localhost:8000/`. The `-s` option serves `index.html` at the root URL, and the `serve.json` setting preserves query parameters on the existing `.html` links. For launch, deploy the static files to an HTTPS host such as Netlify, Cloudflare Pages, or a web server. Configure the Supabase project's allowed redirect URLs for the deployed domain if you later enable email-based auth flows.
 
-The GitHub Pages workflow publishes the static site from the `main` branch. GitHub Pages does not run Supabase Edge Functions; staff invitations still require deploying `supabase/functions/invite-staff` to Supabase. For this repository, set the Edge Function `SITE_URL` to `https://shri47380-svg.github.io/garment-store/` and allow `https://shri47380-svg.github.io/garment-store/admin.html?staff_invite=1` in Supabase's redirect URL settings.
+The GitHub Pages workflow publishes the static site from the `main` branch. GitHub Pages does not run Supabase Edge Functions; first-admin setup and staff invitations require deploying their functions to Supabase.
 
 ## Data access
 
